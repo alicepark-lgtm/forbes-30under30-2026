@@ -1,0 +1,179 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forbes Korea 30 Under 30 2026</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#0d0d0d;color:#fff;min-height:100vh}
+
+/* TOP BAR */
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:.85rem 2rem;background:#000;border-bottom:2px solid #C9A84C;position:sticky;top:0;z-index:100}
+.topbar-logo{font-size:.65rem;letter-spacing:.4em;color:#C9A84C;font-weight:700;text-transform:uppercase}
+.back-btn{display:flex;align-items:center;gap:.45rem;padding:.45rem 1rem;border-radius:20px;border:1px solid #444;background:transparent;color:#ccc;font-size:.78rem;cursor:pointer;text-decoration:none;transition:all .2s}
+.back-btn:hover{border-color:#C9A84C;color:#C9A84C}
+
+/* HERO — image fills full width */
+.hero{position:relative;width:100%;background:#111;overflow:hidden}
+.hero-img-wrap{position:relative;width:100%;min-height:420px;max-height:600px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.hero-img-wrap img.photo{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;max-height:600px}
+.hero-av-fallback{width:100%;min-height:420px;display:flex;align-items:center;justify-content:center;font-size:10rem;font-weight:900;color:rgba(255,255,255,.15);letter-spacing:-.03em}
+.hero-gradient{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.88) 0%,rgba(0,0,0,.15) 55%,transparent 100%);pointer-events:none}
+.hero-info{position:absolute;bottom:0;left:0;right:0;padding:1.8rem 2.5rem 2.2rem}
+.hero-cat{display:inline-block;padding:.22rem .75rem;border-radius:16px;font-size:.68rem;font-weight:700;color:#fff;margin-bottom:.6rem;letter-spacing:.04em}
+.hero-name{font-size:clamp(2rem,6vw,3.8rem);font-weight:900;color:#fff;line-height:1;letter-spacing:.02em;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.hero-role{margin-top:.5rem;font-size:1rem;color:rgba(255,255,255,.8);text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.hero-aff{font-size:.88rem;color:#C9A84C;margin-top:.2rem}
+
+/* CONTENT */
+.content{max-width:780px;margin:0 auto;padding:2.5rem 2rem 5rem}
+.hl{font-size:clamp(1.3rem,3.5vw,2rem);font-weight:700;color:#fff;line-height:1.4;margin-bottom:1.8rem;padding-bottom:1.5rem;border-bottom:1px solid #2a2a2a}
+.hl::before{content:open-quote;color:#C9A84C;font-size:2.6rem;line-height:0;vertical-align:-.28em;margin-right:.05em}
+.body-text{font-size:1.02rem;color:#ccc;line-height:2;word-break:keep-all}
+.body-text p{margin-bottom:1.4rem}
+.body-text p:last-child{margin-bottom:0}
+
+/* PROFILE CARD (portrait + info side by side) */
+.profile-card{display:flex;gap:1.5rem;align-items:flex-start;margin-top:2.5rem;padding:1.5rem;background:#181818;border-radius:14px;border:1px solid #2a2a2a}
+.profile-thumb{width:110px;height:130px;border-radius:10px;overflow:hidden;flex-shrink:0;background:#222;display:flex;align-items:center;justify-content:center;font-size:2.5rem;font-weight:900;color:rgba(255,255,255,.25)}
+.profile-thumb img{width:100%;height:100%;object-fit:cover;object-position:top}
+.profile-meta{flex:1}
+.profile-name{font-size:1.2rem;font-weight:700;color:#fff}
+.profile-sub{font-size:.78rem;color:#C9A84C;margin-top:.18rem}
+.profile-aff{font-size:.74rem;color:#888;margin-top:.1rem}
+.profile-age{font-size:.74rem;color:#888;margin-top:.1rem}
+
+/* PREV/NEXT */
+.nav-row{display:flex;gap:.8rem;margin-top:2.8rem;padding-top:2rem;border-top:1px solid #222}
+.nav-card{flex:1;padding:1rem 1.2rem;border-radius:10px;border:1px solid #2a2a2a;background:#161616;text-decoration:none;transition:all .2s;display:flex;flex-direction:column;gap:.3rem}
+.nav-card:hover{border-color:#C9A84C;background:#1e1e1e}
+.nav-dir{font-size:.62rem;color:#555;letter-spacing:.1em}
+.nav-name{font-size:.9rem;color:#ccc;font-weight:600}
+.nav-cat{font-size:.68rem;color:#888}
+.home-btn{display:flex;align-items:center;justify-content:center;gap:.5rem;margin-top:1rem;padding:.95rem;border-radius:10px;border:none;background:#C9A84C;color:#000;font-size:.9rem;font-weight:700;cursor:pointer;text-decoration:none;width:100%;transition:all .2s}
+.home-btn:hover{background:#d4b355}
+
+/* GRADIENTS */
+.bg-ART{background:linear-gradient(135deg,#5B2C6F,#9B59B6)}
+.bg-SOCIAL{background:linear-gradient(135deg,#145A32,#27AE60)}
+.bg-DEEP{background:linear-gradient(135deg,#1B2631,#2980B9)}
+.bg-CONSUMER{background:linear-gradient(135deg,#784212,#E67E22)}
+.bg-SCIENCE{background:linear-gradient(135deg,#0B3D34,#17A589)}
+.bg-ENTERTAINMENT{background:linear-gradient(135deg,#641E16,#C0392B)}
+
+footer{text-align:center;padding:1.5rem;font-size:.62rem;color:#2a2a2a;letter-spacing:.2em;border-top:1px solid #161616}
+
+@media(max-width:600px){
+  .hero-info{padding:1.2rem 1.2rem 1.5rem}
+  .content{padding:1.5rem 1rem 4rem}
+  .profile-card{flex-direction:column}
+  .profile-thumb{width:100%;height:200px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-logo">Forbes Korea &middot; 30 Under 30 &middot; 2026</div>
+  <a class="back-btn" href="index.html">&#x2190; 목록으로</a>
+</div>
+
+<div id="page"></div>
+
+<footer>FORBES KOREA 30 UNDER 30 2026</footer>
+
+<script src="data.js"></script>
+<script>
+var params = new URLSearchParams(location.search);
+var id = parseInt(params.get("id"), 10);
+var p = null;
+for(var i=0;i<P.length;i++){if(P[i].id===id){p=P[i];break;}}
+
+if(!p){
+  document.getElementById("page").innerHTML='<div style="text-align:center;padding:5rem 2rem;color:#666"><p style="font-size:1.1rem">인물 정보를 찾을 수 없습니다.</p><br><a href="index.html" style="color:#C9A84C">&#x2190; 목록으로 돌아가기</a></div>';
+} else {
+  document.title = p.name + " | Forbes Korea 30 Under 30 2026";
+  var m = CAT[p.c];
+  var age = p.age ? "만 "+p.age+"세" : "";
+  var ini = p.name.replace(/\s*\(.*?\)\s*/g,"").trim().slice(0,2);
+
+  /* ---- HERO ---- */
+  var heroHtml = '<div class="hero"><div class="hero-img-wrap">';
+  // Avatar fallback (shown first, hidden when image loads)
+  heroHtml += '<div class="hero-av-fallback bg-'+p.c+'" id="av">'+ini+'</div>';
+  // Actual photo (hidden until loaded)
+  heroHtml += '<img class="photo" src="'+p.img+'" alt="'+p.name+'"';
+  heroHtml += ' style="position:absolute;inset:0;max-height:600px;display:none"';
+  heroHtml += ' onload="this.style.display=\'block\';document.getElementById(\'av\').style.display=\'none\'"';
+  heroHtml += ' onerror="this.style.display=\'none\'">';
+  heroHtml += '</div>';  // close hero-img-wrap
+  heroHtml += '<div class="hero-gradient"></div>';
+  heroHtml += '<div class="hero-info">';
+  heroHtml += '<span class="hero-cat" style="background:'+m.c+'">'+m.l+'</span>';
+  heroHtml += '<div class="hero-name">'+p.name+'</div>';
+  heroHtml += '<div class="hero-role">'+(age?age+" &middot; ":"")+p.role+'</div>';
+  if(p.aff) heroHtml += '<div class="hero-aff">'+p.aff+'</div>';
+  heroHtml += '</div></div>';  // close hero-info, hero
+
+  /* ---- BODY PARAGRAPHS ---- */
+  var paras = p.body.split("\n\n");
+  var bodyHtml = "";
+  for(var bi=0;bi<paras.length;bi++){
+    var t = paras[bi].trim();
+    if(t) bodyHtml += "<p>"+t+"</p>";
+  }
+
+  /* ---- PROFILE CARD ---- */
+  var pcHtml = '<div class="profile-card">';
+  pcHtml += '<div class="profile-thumb bg-'+p.c+'" id="pt">'+ini;
+  pcHtml += '<img src="'+p.img+'" alt="'+p.name+'" style="display:none"';
+  pcHtml += ' onload="this.style.display=\'block\';document.getElementById(\'pt\').style.fontSize=\'0\'"';
+  pcHtml += ' onerror="this.style.display=\'none\'">';
+  pcHtml += '</div>';
+  pcHtml += '<div class="profile-meta">';
+  pcHtml += '<div class="profile-name">'+p.name+'</div>';
+  pcHtml += '<div class="profile-sub">'+p.role+'</div>';
+  if(p.aff) pcHtml += '<div class="profile-aff">'+p.aff+'</div>';
+  if(age)   pcHtml += '<div class="profile-age">'+age+'</div>';
+  pcHtml += '<div class="profile-age" style="margin-top:.5rem;color:#666;font-size:.7rem">Forbes Korea 30 Under 30 2026 · '+m.l+'</div>';
+  pcHtml += '</div></div>';
+
+  /* ---- PREV / NEXT ---- */
+  var idx = -1;
+  for(var i=0;i<P.length;i++){if(P[i].id===id){idx=i;break;}}
+  var prev = idx>0 ? P[idx-1] : null;
+  var next = idx<P.length-1 ? P[idx+1] : null;
+  var navHtml = '<div class="nav-row">';
+  if(prev){
+    var pm=CAT[prev.c];
+    navHtml += '<a class="nav-card" href="detail.html?id='+prev.id+'">';
+    navHtml += '<span class="nav-dir">&#x2190; 이전</span>';
+    navHtml += '<span class="nav-name">'+prev.name+'</span>';
+    navHtml += '<span class="nav-cat">'+pm.l+'</span>';
+    navHtml += '</a>';
+  }
+  if(next){
+    var nm=CAT[next.c];
+    navHtml += '<a class="nav-card" href="detail.html?id='+next.id+'" style="text-align:right">';
+    navHtml += '<span class="nav-dir">다음 &#x2192;</span>';
+    navHtml += '<span class="nav-name">'+next.name+'</span>';
+    navHtml += '<span class="nav-cat">'+nm.l+'</span>';
+    navHtml += '</a>';
+  }
+  navHtml += '</div>';
+
+  /* ---- ASSEMBLE ---- */
+  document.getElementById("page").innerHTML =
+    heroHtml +
+    '<div class="content">' +
+      '<div class="hl">'+p.hl+'</div>' +
+      '<div class="body-text">'+bodyHtml+'</div>' +
+      pcHtml +
+      navHtml +
+      '<a class="home-btn" href="index.html">&#x2190; 전체 30인 목록으로 돌아가기</a>' +
+    '</div>';
+}
+</script>
+</body>
+</html>
